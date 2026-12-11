@@ -1,0 +1,167 @@
+/* ============================================================
+   CONTENU DU PORTFOLIO — modifiez uniquement ce fichier
+   pour mettre à jour vos services, compétences, projets et parcours.
+   Les projets ci-dessous sont des EXEMPLES à remplacer par les vôtres.
+   ============================================================ */
+
+const SERVICES = [
+  {
+    icon: "01",
+    title: "Stratégie digitale",
+    text: "Audit de votre présence en ligne, feuille de route et choix d'outils alignés sur vos objectifs."
+  },
+  {
+    icon: "02",
+    title: "Développement web",
+    text: "Sites vitrines, e-commerce et plateformes sur mesure, rapides, sécurisés et adaptés à tous les écrans."
+  },
+  {
+    icon: "03",
+    title: "SaaS & applications",
+    text: "Conception d'applications web et mobiles et de produits SaaS, du prototype à la mise en production."
+  },
+  {
+    icon: "04",
+    title: "Marketing digital",
+    text: "Référencement SEO, campagnes en ligne et suivi de performance pour développer votre visibilité."
+  },
+  {
+    icon: "05",
+    title: "Communication numérique",
+    text: "Administration de vos pages sur les réseaux sociaux, calendrier éditorial et création de contenus."
+  },
+  {
+    icon: "06",
+    title: "Intelligence artificielle",
+    text: "Intégration d'assistants et automatisations IA pour gagner du temps dans vos processus."
+  }
+];
+
+/* level = pourcentage affiché sous forme de jauge ; tags = compétences sans jauge */
+const SKILLS = [
+  {
+    group: "Web",
+    items: [
+      { name: "Conception de site web", level: 90 }
+    ],
+    tags: ["Sites web", "E-commerce", "SaaS", "Applications web & mobile"]
+  },
+  {
+    group: "Marketing & visibilité",
+    items: [
+      { name: "Communication digitale", level: 90 },
+      { name: "Marketing digital", level: 80 },
+      { name: "Outils et audit SEO", level: 80 }
+    ],
+    tags: ["Google Analytics", "Stratégie de campagne"]
+  },
+  {
+    group: "Contenu & équipe",
+    items: [
+      { name: "Travail en équipe", level: 90 },
+      { name: "Capacités rédactionnelles", level: 80 }
+    ],
+    tags: ["Gestion de projet agile", "Suivi & évaluation"]
+  }
+];
+
+/* category : sert aux filtres. thumb : couleurs du visuel de secours.
+   image (optionnel) : "img/mon-projet.jpg" pour afficher une vraie capture. */
+const PROJECTS = [
+  {
+    title: "Lydel Concept — site immobilier",
+    category: "Web",
+    description: "Site vitrine d'une agence immobilière et de construction à Dakar : services, annonces de biens et terrains à vendre, avis clients.",
+    tags: ["WordPress", "Immobilier"],
+    link: "https://lydel-concept.com",
+    thumb: ["#1f4e79", "#0b1d33"],
+    image: "img/projects/lydel-concept.webp"
+  },
+  {
+    title: "Elite RH — cabinet de recrutement",
+    category: "Web",
+    description: "Site d'un cabinet de ressources humaines à Dakar : offres d'emploi filtrables par contrat et par secteur, pour les entreprises comme pour les candidats.",
+    tags: ["WordPress", "Recrutement"],
+    link: "https://www.elite-rh.com",
+    thumb: ["#1b8a6b", "#0b3d33"],
+    image: "img/projects/elite-rh.webp"
+  },
+  {
+    title: "Refonte du site de l'ENA Sénégal",
+    category: "Web",
+    description: "Refonte du site officiel de l'École nationale d'Administration : actualités à la une, accès rapide aux concours et aux formations, recherche et contact.",
+    tags: ["HTML", "CSS", "Refonte"],
+    link: "",
+    thumb: ["#ee7431", "#9b3d0f"],
+    image: "img/projects/ena-refonte.webp"
+  },
+  {
+    title: "Plateforme de bibliothèque numérique",
+    category: "SaaS & apps",
+    description: "Cahier des charges et conception d'une plateforme de documentation en ligne.",
+    tags: ["Exemple", "UX"],
+    link: "",
+    thumb: ["#3b7a78", "#17323a"],
+    image: ""
+  },
+  {
+    title: "Application de réservation en ligne",
+    category: "SaaS & apps",
+    description: "Prise de rendez-vous et gestion des réservations pour un prestataire de services.",
+    tags: ["Exemple", "Web app"],
+    link: "",
+    thumb: ["#5a6bd6", "#232a66"],
+    image: ""
+  },
+  {
+    title: "Gestion de pages sociales",
+    category: "Communication",
+    description: "Animation de pages, calendrier éditorial et création de visuels pour une marque.",
+    tags: ["Exemple", "Community management"],
+    link: "",
+    thumb: ["#d6455d", "#2b0f16"],
+    image: ""
+  }
+];
+
+const EXPERIENCE = [
+  {
+    period: "Depuis 2021",
+    role: "CEO — Digital ID",
+    where: "Dakar, Sénégal",
+    text: "Agence qui accompagne PME, organisations et entrepreneurs : stratégie digitale, sites web, SaaS, applications, marketing et communication numérique."
+  },
+  {
+    period: "Depuis octobre 2019",
+    role: "Chef de projet digital",
+    where: "SEN Marketing",
+    text: "Webmastering, audit et référencement SEO, analyse de performance des sites, stratégie de marketing digital et e-commerce, suivi et évaluation de projets."
+  },
+  {
+    period: "Avril — novembre 2019",
+    role: "Référent digital",
+    where: "Simplon AUF Dakar",
+    text: "Conception de sites web, bases du développement web, gestion de projet en méthodes agiles et communication digitale."
+  }
+];
+
+const EDUCATION = [
+  { period: "15 juin — 2 juillet 2026", title: "Ingénieur Cyber niveau 1", where: "École nationale de cybersécurité à vocation régionale (ENVR), Dakar — attestation de formation" },
+  { period: "21 — 23 avril 2026", title: "Numérisation de modules de formation avec Rise 360", where: "INSP et ENA, projet PAGOF, Dakar — attestation d'atelier" },
+  { period: "13 — 23 avril 2026", title: "Technicien informatique niveau 2", where: "École nationale de cybersécurité à vocation régionale (ENVR), Dakar — attestation de formation" },
+  { period: "Juillet 2020", title: "Fondamentaux du marketing numérique", where: "Google Ateliers Numériques — certificat" },
+  { period: "Février 2020", title: "Google Analytics avancé", where: "Analytics Academy — certificat" },
+  { period: "2018 — 2019", title: "Licence en gestion de projet", where: "Université Nelson Mandela de Dakar" },
+  { period: "2018 — 2019", title: "Licence en études anglophones", where: "Université Cheikh Anta Diop de Dakar" }
+];
+
+/* Logos clients : déposez les fichiers dans img/clients/ puis ajoutez une ligne ici.
+   dark: true pour un logo conçu sur fond sombre. */
+const CLIENTS = [
+  { name: "Lydel Concept", logo: "img/clients/lydel-concept.webp" },
+  { name: "SENOVEC", logo: "img/clients/senovec.webp" },
+  { name: "221 Décryptage", logo: "img/clients/221-decryptage.webp", dark: true },
+  { name: "Mina Délices", logo: "img/clients/mina-delices.webp" },
+  { name: "Touré Tienda", logo: "img/clients/toure-tienda.webp" },
+  { name: "Elite RH", logo: "img/clients/elite-rh.webp" }
+];
