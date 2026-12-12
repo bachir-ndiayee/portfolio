@@ -34,6 +34,16 @@ const SERVICES = [
     icon: "06",
     title: "Intelligence artificielle",
     text: "Intégration d'assistants et automatisations IA pour gagner du temps dans vos processus."
+  },
+  {
+    icon: "07",
+    title: "ERP, CRM & logiciels métiers",
+    text: "Conception d'ERP, de CRM et de logiciels métiers sur mesure pour organiser et suivre l'activité de votre structure."
+  },
+  {
+    icon: "08",
+    title: "Sites immersifs en 3D",
+    text: "Sites web immersifs en 3D pour présenter une marque, un produit ou un lieu de façon plus marquante."
   }
 ];
 
@@ -44,7 +54,7 @@ const SKILLS = [
     items: [
       { name: "Conception de site web", level: 90 }
     ],
-    tags: ["Sites web", "E-commerce", "SaaS", "Applications web & mobile"]
+    tags: ["Sites web", "E-commerce", "SaaS", "Applications web & mobile", "ERP & CRM", "Logiciels métiers", "Sites immersifs 3D"]
   },
   {
     group: "Marketing & visibilité",
@@ -68,6 +78,15 @@ const SKILLS = [
 /* category : sert aux filtres. thumb : couleurs du visuel de secours.
    image (optionnel) : "img/mon-projet.jpg" pour afficher une vraie capture. */
 const PROJECTS = [
+  {
+    title: "RAPEA — Réseau Africain pour l'Entrepreneuriat Agricole",
+    category: "Web",
+    description: "Conception du site web du réseau : présentation des programmes d'accompagnement (incubation, mentorat) pour les entrepreneurs agricoles.",
+    tags: ["Site web", "Entrepreneuriat agricole"],
+    link: "https://rapea.org",
+    thumb: ["#1f5a3a", "#0c2a1a"],
+    image: "img/projects/rapea.webp"
+  },
   {
     title: "Lydel Concept — site immobilier",
     category: "Web",
@@ -132,7 +151,13 @@ const EXPERIENCE = [
     text: "Agence qui accompagne PME, organisations et entrepreneurs : stratégie digitale, sites web, SaaS, applications, marketing et communication numérique."
   },
   {
-    period: "Depuis octobre 2019",
+    period: "Depuis février 2023",
+    role: "Web developer",
+    where: "École nationale d'administration (ENA), Dakar",
+    text: "Développement de logiciels métiers, d'une plateforme de réservations et du site web de l'école, et support informatique pour le concours."
+  },
+  {
+    period: "Novembre 2019 — décembre 2023",
     role: "Chef de projet digital",
     where: "SEN Marketing",
     text: "Webmastering, audit et référencement SEO, analyse de performance des sites, stratégie de marketing digital et e-commerce, suivi et évaluation de projets."
@@ -146,6 +171,7 @@ const EXPERIENCE = [
 ];
 
 const EDUCATION = [
+  { period: "Master 1", title: "Génie logiciel et informatique", where: "Dakar Institute of Technology (DIT), Dakar" },
   { period: "15 juin — 2 juillet 2026", title: "Ingénieur Cyber niveau 1", where: "École nationale de cybersécurité à vocation régionale (ENVR), Dakar — attestation de formation" },
   { period: "21 — 23 avril 2026", title: "Numérisation de modules de formation avec Rise 360", where: "INSP et ENA, projet PAGOF, Dakar — attestation d'atelier" },
   { period: "13 — 23 avril 2026", title: "Technicien informatique niveau 2", where: "École nationale de cybersécurité à vocation régionale (ENVR), Dakar — attestation de formation" },
