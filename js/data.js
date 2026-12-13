@@ -88,6 +88,24 @@ const PROJECTS = [
     image: "img/projects/rapea.webp"
   },
   {
+    title: "École 360 — gestion de la scolarité",
+    category: "SaaS & apps",
+    description: "Logiciel de gestion d'un groupe scolaire : dossiers des élèves, inscriptions et réinscriptions, parents et tuteurs, vie scolaire, évaluations, finances et personnel.",
+    tags: ["Logiciel métier", "Gestion scolaire", "Démo"],
+    link: "",
+    thumb: ["#0f5a66", "#082f36"],
+    image: "img/projects/ecole-360.webp"
+  },
+  {
+    title: "EduServices — boutique et assistance concours",
+    category: "SaaS & apps",
+    description: "Plateforme de vente de livres, annales et guides à télécharger après paiement, avec demande de création de compte concours, suivi des demandes, QCM chronométrés et alertes concours.",
+    tags: ["E-commerce", "Concours", "Plateforme"],
+    link: "",
+    thumb: ["#0b1d3a", "#f48b1f"],
+    image: "img/projects/eduservices.webp"
+  },
+  {
     title: "Lydel Concept — site immobilier",
     category: "Web",
     description: "Site vitrine d'une agence immobilière et de construction à Dakar : services, annonces de biens et terrains à vendre, avis clients.",
