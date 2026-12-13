@@ -88,6 +88,15 @@ const PROJECTS = [
     image: "img/projects/rapea.webp"
   },
   {
+    title: "ENCVR — École nationale de cybersécurité à vocation régionale",
+    category: "Web",
+    description: "Site institutionnel de l'école à Dakar : présentation, domaines de formation, actualités, documentation, médiathèque, alumni et partenaires.",
+    tags: ["WordPress", "Site institutionnel"],
+    link: "https://encvr.sn",
+    thumb: ["#0b1f5c", "#050f33"],
+    image: "img/projects/encvr.webp"
+  },
+  {
     title: "École 360 — gestion de la scolarité",
     category: "SaaS & apps",
     description: "Logiciel de gestion d'un groupe scolaire : dossiers des élèves, inscriptions et réinscriptions, parents et tuteurs, vie scolaire, évaluations, finances et personnel.",
@@ -190,9 +199,9 @@ const EXPERIENCE = [
 
 const EDUCATION = [
   { period: "Master 1", title: "Génie logiciel et informatique", where: "Dakar Institute of Technology (DIT), Dakar" },
-  { period: "15 juin — 2 juillet 2026", title: "Ingénieur Cyber niveau 1", where: "École nationale de cybersécurité à vocation régionale (ENVR), Dakar — attestation de formation" },
+  { period: "15 juin — 2 juillet 2026", title: "Ingénieur Cyber niveau 1", where: "École nationale de cybersécurité à vocation régionale (ENCVR), Dakar — attestation de formation" },
   { period: "21 — 23 avril 2026", title: "Numérisation de modules de formation avec Rise 360", where: "INSP et ENA, projet PAGOF, Dakar — attestation d'atelier" },
-  { period: "13 — 23 avril 2026", title: "Technicien informatique niveau 2", where: "École nationale de cybersécurité à vocation régionale (ENVR), Dakar — attestation de formation" },
+  { period: "13 — 23 avril 2026", title: "Technicien informatique niveau 2", where: "École nationale de cybersécurité à vocation régionale (ENCVR), Dakar — attestation de formation" },
   { period: "Juillet 2020", title: "Fondamentaux du marketing numérique", where: "Google Ateliers Numériques — certificat" },
   { period: "Février 2020", title: "Google Analytics avancé", where: "Analytics Academy — certificat" },
   { period: "2018 — 2019", title: "Licence en gestion de projet", where: "Université Nelson Mandela de Dakar" },

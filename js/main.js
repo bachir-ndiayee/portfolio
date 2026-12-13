@@ -63,14 +63,31 @@
   /* ---------- Projets + filtres ---------- */
   var cats = ['Tous'].concat(PROJECTS.map(function (p) { return p.category; })
     .filter(function (c, i, a) { return a.indexOf(c) === i; }));
-  var filters = $('#filters'), grid = $('#projects');
+  var filters = $('#filters'), grid = $('#projects'), pager = $('#pager');
+  var PER_PAGE = 3, currentCat = 'Tous', currentPage = 1;
 
   filters.innerHTML = cats.map(function (c, i) {
     return '<button type="button" class="chip" data-cat="' + esc(c) + '" aria-pressed="' + (i === 0) + '">' + esc(c) + '</button>';
   }).join('');
 
-  function renderProjects(cat) {
-    var list = PROJECTS.filter(function (p) { return cat === 'Tous' || p.category === cat; });
+  function renderPager(total) {
+    if (total <= 1) { pager.innerHTML = ''; return; }
+    var h = '<button type="button" class="pg pg-arrow" data-page="' + (currentPage - 1) + '" aria-label="Page pr\u00e9c\u00e9dente"' + (currentPage === 1 ? ' disabled' : '') + '>\u2190</button>';
+    for (var n = 1; n <= total; n++) {
+      h += '<button type="button" class="pg" data-page="' + n + '" aria-label="Page ' + n + '"' + (n === currentPage ? ' aria-current="page"' : '') + '>' + n + '</button>';
+    }
+    h += '<button type="button" class="pg pg-arrow" data-page="' + (currentPage + 1) + '" aria-label="Page suivante"' + (currentPage === total ? ' disabled' : '') + '>\u2192</button>';
+    pager.innerHTML = h;
+  }
+
+  function renderProjects(cat, page) {
+    currentCat = cat;
+    var all = PROJECTS.filter(function (p) { return cat === 'Tous' || p.category === cat; });
+    var total = Math.max(1, Math.ceil(all.length / PER_PAGE));
+    currentPage = Math.min(Math.max(page || 1, 1), total);
+    var list = all.slice((currentPage - 1) * PER_PAGE, currentPage * PER_PAGE);
+    grid.scrollLeft = 0;
+    renderPager(total);
     grid.innerHTML = list.map(function (p, i) {
       var thumb = p.image
         ? '<span class="phone"><img src="' + esc(p.image) + '" alt="Capture d\u2019\u00e9cran du site ' + esc(p.title) + '" loading="lazy"></span>'
@@ -88,9 +105,16 @@
     var b = e.target.closest('.chip');
     if (!b) return;
     filters.querySelectorAll('.chip').forEach(function (c) { c.setAttribute('aria-pressed', String(c === b)); });
-    renderProjects(b.dataset.cat);
+    renderProjects(b.dataset.cat, 1);
   });
-  renderProjects('Tous');
+  pager.addEventListener('click', function (e) {
+    var b = e.target.closest('.pg');
+    if (!b || b.disabled) return;
+    renderProjects(currentCat, parseInt(b.dataset.page, 10));
+    var sec = document.getElementById('projets');
+    if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  renderProjects('Tous', 1);
 
   /* ---------- Clients : carrousel défilant (liste dupliquée pour une boucle continue) ---------- */
   function clientItem(c, hidden) {
