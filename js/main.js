@@ -64,7 +64,7 @@
   var cats = ['Tous'].concat(PROJECTS.map(function (p) { return p.category; })
     .filter(function (c, i, a) { return a.indexOf(c) === i; }));
   var filters = $('#filters'), grid = $('#projects'), pager = $('#pager');
-  var PER_PAGE = 3, currentCat = 'Tous', currentPage = 1;
+  var PER_PAGE = 4, currentCat = 'Tous', currentPage = 1;
 
   filters.innerHTML = cats.map(function (c, i) {
     return '<button type="button" class="chip" data-cat="' + esc(c) + '" aria-pressed="' + (i === 0) + '">' + esc(c) + '</button>';
