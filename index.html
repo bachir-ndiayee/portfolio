@@ -152,21 +152,79 @@
       <div class="section-head reveal">
         <p class="eyebrow">07 — Contact</p>
         <h2>Un projet en tête ?</h2>
-        <p class="lead">Parlez-nous de votre projet. Équipe : <a href="mailto:team.digitaleid@gmail.com">team.digitaleid@gmail.com</a> · Direction : <a href="mailto:ceo.bassirou@gmail.com">ceo.bassirou@gmail.com</a></p>
+        <p class="lead">Réponds à 3 questions rapides pour recevoir un devis. Équipe : <a href="mailto:team.digitaleid@gmail.com">team.digitaleid@gmail.com</a> · Direction : <a href="mailto:ceo.bassirou@gmail.com">ceo.bassirou@gmail.com</a></p>
       </div>
-      <form id="contactForm" class="form reveal" novalidate>
-        <label>Nom
-          <input type="text" name="nom" required autocomplete="name">
-        </label>
-        <label>E-mail
-          <input type="email" name="email" required autocomplete="email">
-        </label>
-        <label class="full">Message
-          <textarea name="message" rows="5" required></textarea>
-        </label>
-        <button class="btn btn-primary" type="submit">Envoyer par e-mail</button>
-        <p class="form-note" id="formNote" role="status"></p>
-      </form>
+      <div class="quiz reveal" id="quizBox">
+        <form id="quiz" novalidate>
+          <div class="quiz-top">
+            <p class="quiz-count" id="quizCount" aria-live="polite">Étape 1 sur 3</p>
+            <div class="quiz-progress" aria-hidden="true"><span id="quizBar"></span></div>
+          </div>
+
+          <fieldset class="qstep" data-step="1">
+            <legend tabindex="-1">Qu’est-ce qu’il te faut ?</legend>
+            <p class="qhint">Plusieurs choix possibles.</p>
+            <div class="qopts">
+          <label class="qopt"><input type="checkbox" name="besoin" value="Un site web"><span>Un site web</span></label>
+          <label class="qopt"><input type="checkbox" name="besoin" value="Une application web ou mobile"><span>Une application web ou mobile</span></label>
+          <label class="qopt"><input type="checkbox" name="besoin" value="Un CRM"><span>Un CRM</span></label>
+          <label class="qopt"><input type="checkbox" name="besoin" value="Un ERP"><span>Un ERP</span></label>
+          <label class="qopt"><input type="checkbox" name="besoin" value="Community management"><span>Community management</span></label>
+          <label class="qopt"><input type="checkbox" name="besoin" value="Un site immersif en 3D"><span>Un site immersif en 3D</span></label>
+          <label class="qopt"><input type="checkbox" name="besoin" value="Marketing digital"><span>Marketing digital</span></label>
+          <label class="qopt"><input type="checkbox" name="besoin" value="Autre" data-other><span>Autre</span></label>
+            </div>
+            <label class="qother" hidden>Précise ton besoin
+              <input type="text" name="besoin_autre" maxlength="120" autocomplete="off">
+            </label>
+          </fieldset>
+
+          <fieldset class="qstep" data-step="2" hidden>
+            <legend tabindex="-1">Pourquoi en as-tu besoin ?</legend>
+            <p class="qhint">Plusieurs choix possibles.</p>
+            <div class="qopts">
+          <label class="qopt"><input type="checkbox" name="raison" value="Booster mon business"><span>Booster mon business</span></label>
+          <label class="qopt"><input type="checkbox" name="raison" value="Avoir plus de visibilité"><span>Avoir plus de visibilité</span></label>
+          <label class="qopt"><input type="checkbox" name="raison" value="Trouver de nouveaux clients"><span>Trouver de nouveaux clients</span></label>
+          <label class="qopt"><input type="checkbox" name="raison" value="Vendre en ligne"><span>Vendre en ligne</span></label>
+          <label class="qopt"><input type="checkbox" name="raison" value="Gagner du temps (automatiser)"><span>Gagner du temps (automatiser)</span></label>
+          <label class="qopt"><input type="checkbox" name="raison" value="Mieux gérer mon activité"><span>Mieux gérer mon activité</span></label>
+          <label class="qopt"><input type="checkbox" name="raison" value="Moderniser mon image"><span>Moderniser mon image</span></label>
+          <label class="qopt"><input type="checkbox" name="raison" value="Autre" data-other><span>Autre</span></label>
+            </div>
+            <label class="qother" hidden>Précise ton objectif
+              <input type="text" name="raison_autre" maxlength="120" autocomplete="off">
+            </label>
+          </fieldset>
+
+          <fieldset class="qstep" data-step="3" hidden>
+            <legend tabindex="-1">Ton numéro pour t’envoyer le devis</legend>
+            <p class="qhint">Un numéro de téléphone (WhatsApp de préférence). Il sert uniquement à t’envoyer le devis.</p>
+            <label class="qphone">Numéro de téléphone
+              <input type="tel" name="tel" inputmode="tel" autocomplete="tel" placeholder="+221 7X XXX XX XX" maxlength="24">
+            </label>
+          </fieldset>
+
+          <p class="qerr" id="quizErr" role="alert"></p>
+
+          <div class="quiz-nav">
+            <button type="button" class="btn btn-ghost" id="quizBack" hidden>← Retour</button>
+            <button type="submit" class="btn btn-primary" id="quizNext">Suivant →</button>
+          </div>
+        </form>
+
+        <div class="quiz-done" id="quizDone" hidden>
+          <h3 tabindex="-1" id="quizDoneTitle">Ta demande est prête</h3>
+          <p>Ton application e-mail s’ouvre avec ta demande déjà rédigée : appuie sur <strong>Envoyer</strong> pour la transmettre à Digital ID.</p>
+          <ul class="qrecap" id="quizRecap"></ul>
+          <div class="quiz-nav">
+            <a class="btn btn-primary" id="quizMail" href="#">Ouvrir l’e-mail</a>
+            <button type="button" class="btn btn-ghost" id="quizCopy">Copier le récapitulatif</button>
+            <button type="button" class="btn btn-ghost" id="quizReset">Recommencer</button>
+          </div>
+          <p class="qnote" id="quizCopied" role="status"></p>
+        </div>
+      </div>
     </section>
   </main>
 

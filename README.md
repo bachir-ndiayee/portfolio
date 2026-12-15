@@ -6,7 +6,7 @@ Portfolio statique, responsive, avec thème clair/sombre. Aucun outil de build :
 
 - `js/data.js` : compétences, projets et parcours (le plus simple à modifier).
 - `index.html` : textes de présentation, nom, liens GitHub/LinkedIn, e-mail.
-- `js/main.js` : variable `CONTACT_EMAIL` pour le formulaire.
+- `js/main.js` : variable `CONTACT_EMAIL` pour le questionnaire de contact.
 - `css/style.css` : couleurs dans les variables `:root` et `[data-theme]` en haut du fichier.
 - Captures de projets : placez-les dans `img/` et renseignez `image: "img/nom.jpg"` dans `data.js`.
 
