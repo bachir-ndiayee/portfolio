@@ -193,11 +193,11 @@ em { color: var(--accent); font-style: italic; }
 @keyframes pop { from { opacity: 0; transform: translateY(16px); } }
 
 /* ============ Parcours ============ */
-.timeline { list-style: none; margin: 0; padding: 0 0 0 1.6rem; border-left: 2px solid var(--line); max-width: 46rem; }
-.timeline li { position: relative; padding: 0 0 2.2rem 1.6rem; }
+.timeline { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+.timeline li { position: relative; padding: 1.7rem 1.6rem 0 0; border-top: 2px solid var(--line); }
 .timeline li::before {
-  content: ""; position: absolute; left: calc(-1.6rem - 7px); top: .45rem;
-  width: 12px; height: 12px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 5px var(--bg);
+  content: ""; position: absolute; left: 0; top: -8px;
+  width: 14px; height: 14px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 5px var(--bg);
 }
 .timeline time { font-size: .85rem; color: var(--accent); font-weight: 600; letter-spacing: .06em; }
 .timeline h3 { margin: .2rem 0; }
@@ -367,14 +367,16 @@ em { color: var(--accent); font-style: italic; }
 
   /* Filtres et projets : défilement horizontal avec aimantation */
   .filters { flex-wrap: nowrap; overflow-x: auto; margin-inline: -1rem; padding: 0 1rem .2rem; scrollbar-width: none; }
-  .filters::-webkit-scrollbar, .projects::-webkit-scrollbar, .edu::-webkit-scrollbar { display: none; }
+  .filters::-webkit-scrollbar, .projects::-webkit-scrollbar, .edu::-webkit-scrollbar, .timeline::-webkit-scrollbar { display: none; }
   .chip { flex: none; white-space: nowrap; }
-  .projects, .edu {
+  .projects, .edu, .timeline {
     display: flex; gap: .9rem; overflow-x: auto; scroll-snap-type: x mandatory;
     margin-inline: -1rem; padding: .2rem 1rem 1rem; scroll-padding-inline: 1rem; scrollbar-width: none;
   }
   .projects .card { flex: 0 0 82%; min-width: 0; scroll-snap-align: start; border-radius: 22px; }
   .edu li { flex: 0 0 78%; min-width: 0; scroll-snap-align: start; }
+  .timeline { gap: 0; padding-top: .9rem; }
+  .timeline li { flex: 0 0 74%; min-width: 0; scroll-snap-align: start; padding-right: 1.2rem; }
 
   /* Formulaire */
   .quiz { padding: 1.2rem; border-radius: 22px; }
